@@ -1,0 +1,2780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIGIT Pakistan — Enterprise Software, AI & Cloud Engineering</title>
+  <meta name="description"
+    content="DIGIT Pakistan is a premier software house engineering enterprise web, mobile, AI/ML and cloud systems for 250+ global clients since 2016." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0710;
+      --surface: #13101c;
+      --surface-2: #1b1729;
+      --border: #2a2440;
+      --text: #f4f1f8;
+      --muted: #9089a8;
+      --primary: #7c3aed;
+      --primary-glow: #a78bfa;
+      --accent: #06b6d4;
+      --term-green: #4ade80;
+      --term-yellow: #fbbf24;
+      --term-blue: #60a5fa;
+      --term-pink: #f472b6;
+      --gradient-primary: linear-gradient(135deg, #7c3aed, #06b6d4);
+      --gradient-warm: linear-gradient(135deg, #a78bfa, #f472b6);
+      --gradient-radial: radial-gradient(ellipse at top, rgba(124, 58, 237, .22), transparent 60%);
+      --shadow-glow: 0 20px 60px -15px rgba(124, 58, 237, .55);
+      --shadow-glow-cyan: 0 20px 60px -15px rgba(6, 182, 212, .45);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden
+    }
+
+    ::selection {
+      background: var(--primary);
+      color: #fff
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace
+    }
+
+    .text-muted-c {
+      color: var(--muted)
+    }
+
+    .text-primary-c {
+      color: var(--primary-glow)
+    }
+
+    .text-accent-c {
+      color: var(--accent)
+    }
+
+    .text-gradient {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent
+    }
+
+    .text-gradient-warm {
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent
+    }
+
+    .bg-surface {
+      background: var(--surface)
+    }
+
+    .bg-surface-2 {
+      background: var(--surface-2)
+    }
+
+    .gradient-primary {
+      background: var(--gradient-primary)
+    }
+
+    .glow {
+      box-shadow: var(--shadow-glow)
+    }
+
+    .grid-pattern {
+      background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+      background-size: 60px 60px
+    }
+
+    .dot-pattern {
+      background-image: radial-gradient(rgba(167, 139, 250, .18) 1px, transparent 1px);
+      background-size: 24px 24px
+    }
+
+    .section {
+      padding: 7rem 0;
+      position: relative
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .22em;
+      color: var(--primary-glow);
+      margin-bottom: .75rem;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--primary-glow)
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -.02em;
+      margin-top: 0
+    }
+
+    .h-display {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 700;
+      line-height: .95
+    }
+
+    .h-section {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1
+    }
+
+    /* Cursor glow */
+    .cursor-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124, 58, 237, .15), transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      transition: opacity .3s;
+      mix-blend-mode: screen
+    }
+
+    /* Navbar */
+    .navbar-c {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: all .4s ease;
+      padding: 1rem 0
+    }
+
+    .navbar-c.scrolled {
+      background: rgba(10, 7, 16, .75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-glow);
+      position: relative
+    }
+
+    .brand-mark::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--term-green);
+      border: 2px solid var(--bg);
+      animation: pulse 2s infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .6;
+        transform: scale(1.2)
+      }
+    }
+
+    .nav-pill {
+      background: rgba(27, 23, 41, .6);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: .4rem .5rem;
+      backdrop-filter: blur(8px);
+      display: flex;
+      gap: .25rem
+    }
+
+    .nav-pill a {
+      padding: .4rem 1rem;
+      border-radius: 9999px;
+      font-size: .875rem;
+      color: var(--muted);
+      transition: all .25s;
+      cursor: pointer
+    }
+
+    .nav-pill a:hover,
+    .nav-pill a.active {
+      color: var(--text);
+      background: var(--surface-2)
+    }
+
+    .nav-pill a.active {
+      background: var(--gradient-primary);
+      color: #fff
+    }
+
+    .btn-primary-c {
+      background: var(--gradient-primary);
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      padding: .7rem 1.4rem;
+      font-weight: 600;
+      font-size: .875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      box-shadow: var(--shadow-glow);
+      transition: transform .25s;
+      cursor: pointer
+    }
+
+    .btn-primary-c:hover {
+      transform: scale(1.04);
+      color: #fff
+    }
+
+    .btn-ghost {
+      background: rgba(27, 23, 41, .6);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9999px;
+      padding: .7rem 1.4rem;
+      font-weight: 600;
+      font-size: .875rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      backdrop-filter: blur(8px);
+      transition: .25s;
+      cursor: pointer
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--primary)
+    }
+
+    /* Mobile */
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      align-items: center;
+      justify-content: center
+    }
+
+    .mobile-menu {
+      display: none;
+      background: rgba(10, 7, 16, .96);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border)
+    }
+
+    .mobile-menu.open {
+      display: block
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: .9rem 1.5rem;
+      border-bottom: 1px solid rgba(42, 36, 64, .5);
+      color: var(--text);
+      cursor: pointer
+    }
+
+    @media(max-width:991px) {
+
+      .nav-pill,
+      .btn-primary-c.nav-cta {
+        display: none !important
+      }
+
+      .mobile-toggle {
+        display: flex
+      }
+    }
+
+    /* PAGE switcher */
+    .page {
+      display: none;
+      animation: fadeUp .5s ease
+    }
+
+    .page.active {
+      display: block
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 9rem 0 5rem;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-radial);
+      pointer-events: none
+    }
+
+    .hero .grid-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: .4;
+      pointer-events: none
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0
+    }
+
+    .blob-1 {
+      top: 20%;
+      left: -10rem;
+      width: 28rem;
+      height: 28rem;
+      background: rgba(124, 58, 237, .25)
+    }
+
+    .blob-2 {
+      top: 50%;
+      right: -10rem;
+      width: 26rem;
+      height: 26rem;
+      background: rgba(6, 182, 212, .2)
+    }
+
+    .blob-3 {
+      bottom: 0;
+      left: 30%;
+      width: 22rem;
+      height: 22rem;
+      background: rgba(244, 114, 182, .15)
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .5rem 1rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(124, 58, 237, .4);
+      background: rgba(124, 58, 237, .1);
+      backdrop-filter: blur(8px)
+    }
+
+    .tag-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary-glow);
+      animation: pulse 2s infinite
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      line-height: .9;
+      letter-spacing: -.04em
+    }
+
+    .hero-title .digit {
+      display: block;
+      font-size: clamp(4.5rem, 12vw, 9rem)
+    }
+
+    .hero-title .pakistan {
+      display: block;
+      font-size: clamp(3rem, 8vw, 6rem);
+      margin-top: .5rem
+    }
+
+    .cmd-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem
+    }
+
+    .cmd-line .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 24px;
+      background: var(--primary);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 1s infinite
+    }
+
+    @keyframes blink {
+
+      0%,
+      50% {
+        opacity: 1
+      }
+
+      51%,
+      100% {
+        opacity: 0
+      }
+    }
+
+    .stat-block {
+      padding-top: 2rem;
+      border-top: 1px solid var(--border)
+    }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.875rem;
+      font-weight: 700
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .18em;
+      color: var(--muted);
+      margin-top: .25rem;
+      text-transform: uppercase
+    }
+
+    /* Terminal */
+    .terminal {
+      position: relative;
+      border-radius: 1rem;
+      background: rgba(19, 16, 28, .92);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      animation: float 6s ease-in-out infinite
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    .terminal::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 1rem;
+      background: var(--gradient-primary);
+      filter: blur(20px);
+      opacity: .3;
+      z-index: -1
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2)
+    }
+
+    .terminal-bar .dots {
+      display: flex;
+      gap: .4rem
+    }
+
+    .terminal-bar .dots span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%
+    }
+
+    .terminal-bar .dots .r {
+      background: #ef4444
+    }
+
+    .terminal-bar .dots .y {
+      background: var(--term-yellow)
+    }
+
+    .terminal-bar .dots .g {
+      background: var(--term-green)
+    }
+
+    .terminal-bar .title {
+      flex: 1;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--muted)
+    }
+
+    .terminal-body {
+      padding: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .875rem;
+      line-height: 1.8;
+      min-height: 240px
+    }
+
+    .terminal-body .ln {
+      display: flex;
+      gap: 1rem
+    }
+
+    .terminal-body .num {
+      color: rgba(255, 255, 255, .25);
+      width: 1.5rem;
+      text-align: right;
+      user-select: none
+    }
+
+    /* Live counters / mini cards floating around hero */
+    .float-card {
+      position: absolute;
+      background: rgba(19, 16, 28, .85);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: .85rem;
+      padding: .85rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+      animation: float 5s ease-in-out infinite
+    }
+
+    .float-card .ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff
+    }
+
+    .float-card .lbl {
+      font-size: .7rem;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .float-card .val {
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif
+    }
+
+    .float-1 {
+      top: 8%;
+      right: -2%;
+      animation-delay: .3s
+    }
+
+    .float-2 {
+      bottom: 18%;
+      left: -3%;
+      animation-delay: 1.5s
+    }
+
+    @media(max-width:991px) {
+      .float-card {
+        display: none
+      }
+    }
+
+    /* Marquee */
+    .marquee-section {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(19, 16, 28, .4);
+      padding: 2rem 0;
+      overflow: hidden
+    }
+
+    .marquee {
+      display: flex;
+      gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 40s linear infinite
+    }
+
+    @keyframes marquee {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .marquee-item {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      color: rgba(144, 137, 168, .6);
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      transition: color .25s
+    }
+
+    .marquee-item:hover {
+      color: var(--primary-glow)
+    }
+
+    .marquee-item .sep {
+      color: rgba(124, 58, 237, .4)
+    }
+
+    /* Bento Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1rem
+    }
+
+    .bento .b {
+      position: relative;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      background: rgba(19, 16, 28, .6);
+      padding: 2rem;
+      overflow: hidden;
+      transition: .4s
+    }
+
+    .bento .b:hover {
+      border-color: rgba(124, 58, 237, .5);
+      transform: translateY(-4px)
+    }
+
+    .bento .b .grid-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: .2
+    }
+
+    .b1 {
+      grid-column: span 4;
+      grid-row: span 2;
+      min-height: 340px
+    }
+
+    .b2 {
+      grid-column: span 2;
+      min-height: 160px
+    }
+
+    .b3 {
+      grid-column: span 2;
+      min-height: 160px
+    }
+
+    .b4 {
+      grid-column: span 3;
+      min-height: 200px
+    }
+
+    .b5 {
+      grid-column: span 3;
+      min-height: 200px
+    }
+
+    .b6 {
+      grid-column: span 6;
+      min-height: 200px
+    }
+
+    @media(max-width:768px) {
+      .bento {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .b1,
+      .b4,
+      .b5,
+      .b6 {
+        grid-column: span 2
+      }
+
+      .b1 {
+        grid-row: auto;
+        min-height: 260px
+      }
+
+      .b2,
+      .b3 {
+        grid-column: span 1
+      }
+    }
+
+    /* Globe / world map */
+    .globe-wrap {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .globe {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #312e54, #0a0710);
+      position: relative;
+      box-shadow: inset -20px -20px 60px rgba(0, 0, 0, .6), 0 0 60px rgba(124, 58, 237, .3);
+      animation: spin 30s linear infinite
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .globe::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-linear-gradient(0deg, transparent 0 14px, rgba(167, 139, 250, .08) 14px 15px), repeating-linear-gradient(90deg, transparent 0 14px, rgba(167, 139, 250, .08) 14px 15px)
+    }
+
+    .client-pin {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--term-pink);
+      box-shadow: 0 0 12px var(--term-pink);
+      animation: pulse 1.5s infinite
+    }
+
+    /* Capabilities */
+    .cap-card {
+      position: relative;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: rgba(19, 16, 28, .6);
+      transition: all .5s;
+      height: 100%;
+      overflow: hidden
+    }
+
+    .cap-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(124, 58, 237, .12), transparent 30%);
+      opacity: 0;
+      transition: opacity .4s;
+      animation: spin 4s linear infinite
+    }
+
+    .cap-card:hover::before {
+      opacity: 1
+    }
+
+    .cap-card>* {
+      position: relative;
+      z-index: 1
+    }
+
+    .cap-card:hover {
+      transform: translateY(-8px);
+      background: var(--surface-2);
+      border-color: rgba(124, 58, 237, .5)
+    }
+
+    .cap-card .num {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      color: rgba(144, 137, 168, .5)
+    }
+
+    .cap-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid rgba(124, 58, 237, .3);
+      background: rgba(124, 58, 237, .1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--primary-glow);
+      transition: .25s
+    }
+
+    .cap-card:hover .cap-icon {
+      background: var(--gradient-primary);
+      border-color: transparent;
+      color: #fff
+    }
+
+    .cap-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: .4rem
+    }
+
+    .cap-desc {
+      font-size: .85rem;
+      color: var(--muted);
+      margin: 0
+    }
+
+    /* Services */
+    .service-card {
+      padding: 1.75rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      transition: .5s;
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      cursor: pointer
+    }
+
+    .service-card:hover {
+      border-color: rgba(124, 58, 237, .6);
+      background: var(--surface)
+    }
+
+    .service-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .85rem;
+      color: var(--primary-glow)
+    }
+
+    .service-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin: 0
+    }
+
+    .service-desc {
+      color: var(--muted);
+      margin: .75rem 0 1rem;
+      line-height: 1.6
+    }
+
+    .tag {
+      padding: .25rem .75rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--muted)
+    }
+
+    .service-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: .25s
+    }
+
+    .service-card:hover .service-arrow {
+      background: var(--gradient-primary);
+      border-color: transparent
+    }
+
+    .service-card:hover .service-arrow i {
+      transform: rotate(45deg)
+    }
+
+    .service-arrow i {
+      transition: .25s
+    }
+
+    .guarantee-row {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: .75rem
+    }
+
+    .guarantee-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: .7rem
+    }
+
+    /* Work cards */
+    .work-card {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(19, 16, 28, .6);
+      transition: .5s;
+      height: 100%
+    }
+
+    .work-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(124, 58, 237, .5)
+    }
+
+    .work-visual {
+      position: relative;
+      height: 14rem;
+      overflow: hidden
+    }
+
+    .work-visual.fintech {
+      background: linear-gradient(135deg, rgba(124, 58, 237, .3), rgba(167, 139, 250, .1))
+    }
+
+    .work-visual.health {
+      background: linear-gradient(135deg, rgba(16, 185, 129, .3), rgba(6, 182, 212, .1))
+    }
+
+    .work-visual.ai {
+      background: linear-gradient(135deg, rgba(245, 158, 11, .3), rgba(244, 114, 182, .15))
+    }
+
+    .work-visual.eco {
+      background: linear-gradient(135deg, rgba(6, 182, 212, .3), rgba(124, 58, 237, .1))
+    }
+
+    .work-visual.travel {
+      background: linear-gradient(135deg, rgba(244, 114, 182, .3), rgba(124, 58, 237, .15))
+    }
+
+    .work-visual.edu {
+      background: linear-gradient(135deg, rgba(251, 191, 36, .3), rgba(16, 185, 129, .1))
+    }
+
+    .work-tag {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: .25rem .75rem;
+      border-radius: 9999px;
+      background: rgba(10, 7, 16, .7);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem
+    }
+
+    .work-arrow {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(10, 7, 16, .7);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .25s
+    }
+
+    .work-card:hover .work-arrow {
+      background: var(--gradient-primary);
+      border-color: transparent
+    }
+
+    .work-bars {
+      position: absolute;
+      left: 1.5rem;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      top: 3.5rem;
+      border-radius: .5rem;
+      background: rgba(10, 7, 16, .8);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      padding: .75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: .25rem
+    }
+
+    .bars-row {
+      display: flex;
+      align-items: flex-end;
+      gap: .35rem;
+      height: 5rem
+    }
+
+    .bars-row .bar {
+      flex: 1;
+      border-radius: 3px 3px 0 0;
+      background: var(--gradient-primary)
+    }
+
+    .work-content {
+      padding: 1.5rem
+    }
+
+    .work-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 0 0 .35rem
+    }
+
+    .work-stack {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-bottom: 1rem
+    }
+
+    .work-metric {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      color: var(--term-green);
+      font-weight: 600;
+      font-size: .875rem
+    }
+
+    /* Process */
+    .step-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      position: relative;
+      z-index: 2;
+      transition: .3s
+    }
+
+    .step-circle:hover {
+      background: var(--gradient-primary);
+      border-color: transparent
+    }
+
+    .process-line {
+      position: absolute;
+      top: 48px;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+      z-index: 1
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      position: relative;
+      padding: 1.75rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: rgba(19, 16, 28, .6);
+      transition: .3s;
+      height: 100%
+    }
+
+    .testimonial-card:hover {
+      border-color: rgba(124, 58, 237, .5)
+    }
+
+    .testimonial-quote {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      font-size: 2.5rem;
+      color: rgba(124, 58, 237, .18)
+    }
+
+    .stars {
+      color: var(--term-yellow);
+      margin-bottom: 1rem
+    }
+
+    .testimonial-text {
+      color: rgba(244, 241, 248, .9);
+      line-height: 1.6;
+      margin-bottom: 1.5rem
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border)
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700
+    }
+
+    .author-name {
+      font-weight: 600
+    }
+
+    .author-role {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--muted)
+    }
+
+    /* Pricing */
+    .price-card {
+      padding: 2rem;
+      border-radius: 1.25rem;
+      border: 1px solid var(--border);
+      background: rgba(19, 16, 28, .6);
+      transition: .4s;
+      height: 100%;
+      position: relative
+    }
+
+    .price-card:hover {
+      border-color: rgba(124, 58, 237, .5);
+      transform: translateY(-4px)
+    }
+
+    .price-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, rgba(124, 58, 237, .12), rgba(19, 16, 28, .6))
+    }
+
+    .price-card.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: .25rem .8rem;
+      background: var(--gradient-primary);
+      border-radius: 9999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      letter-spacing: .18em;
+      color: #fff
+    }
+
+    .price-amount {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1
+    }
+
+    .price-period {
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .price-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0
+    }
+
+    .price-list li {
+      padding: .5rem 0;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      font-size: .9rem;
+      color: var(--muted)
+    }
+
+    .price-list li i {
+      color: var(--term-green)
+    }
+
+    /* FAQ */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: .85rem;
+      background: rgba(19, 16, 28, .6);
+      margin-bottom: .75rem;
+      overflow: hidden
+    }
+
+    .faq-q {
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif
+    }
+
+    .faq-q i {
+      transition: transform .25s;
+      color: var(--primary-glow)
+    }
+
+    .faq-item.open .faq-q i {
+      transform: rotate(45deg)
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .25s ease;
+      padding: 0 1.25rem;
+      color: var(--muted)
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 500px;
+      padding: 0 1.25rem 1.15rem
+    }
+
+    /* CTA */
+    .cta-box {
+      position: relative;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1px solid rgba(124, 58, 237, .4);
+      padding: 5rem 2rem;
+      text-align: center
+    }
+
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gradient-primary);
+      opacity: .15
+    }
+
+    .cta-box .grid-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: .3
+    }
+
+    .cta-glow {
+      position: absolute;
+      top: -8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, .3);
+      filter: blur(120px)
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      background: rgba(19, 16, 28, .5);
+      padding: 4rem 0 2rem
+    }
+
+    .footer h6 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      color: var(--primary-glow);
+      margin-bottom: 1rem;
+      text-transform: uppercase
+    }
+
+    .footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+
+    .footer ul li {
+      margin-bottom: .6rem
+    }
+
+    .footer ul a {
+      color: var(--muted);
+      font-size: .875rem;
+      transition: .2s;
+      cursor: pointer
+    }
+
+    .footer ul a:hover {
+      color: var(--text)
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: .5rem;
+      transition: .25s
+    }
+
+    .social-btn:hover {
+      background: var(--gradient-primary);
+      border-color: transparent
+    }
+
+    /* Page header (sub pages) */
+    .page-header {
+      padding: 9rem 0 4rem;
+      position: relative;
+      text-align: center;
+      overflow: hidden
+    }
+
+    .page-header .blob {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40rem;
+      height: 30rem;
+      background: rgba(124, 58, 237, .18)
+    }
+
+    .breadcrumb-c {
+      display: inline-flex;
+      gap: .5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .75rem;
+      color: var(--muted);
+      margin-bottom: 1rem
+    }
+
+    .breadcrumb-c a {
+      color: var(--primary-glow);
+      cursor: pointer
+    }
+
+    /* Forms */
+    .form-control-c {
+      width: 100%;
+      padding: .85rem 1rem;
+      border-radius: .65rem;
+      border: 1px solid var(--border);
+      background: rgba(19, 16, 28, .6);
+      color: var(--text);
+      font-family: inherit;
+      transition: .2s
+    }
+
+    .form-control-c:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, .15)
+    }
+
+    .form-label-c {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .18em;
+      color: var(--muted);
+      margin-bottom: .4rem;
+      display: block;
+      text-transform: uppercase
+    }
+
+    /* Contact info card */
+    .info-card {
+      padding: 1.5rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: rgba(19, 16, 28, .6);
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: .3s
+    }
+
+    .info-card:hover {
+      border-color: rgba(124, 58, 237, .5)
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--gradient-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    /* Blog */
+    .blog-card {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: rgba(19, 16, 28, .6);
+      transition: .4s;
+      height: 100%;
+      cursor: pointer
+    }
+
+    .blog-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(124, 58, 237, .5)
+    }
+
+    .blog-thumb {
+      height: 180px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .blog-thumb .grid-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: .4
+    }
+
+    .blog-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      color: var(--primary-glow);
+      letter-spacing: .1em
+    }
+
+    .blog-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.3;
+      margin: .5rem 0
+    }
+
+    /* Team */
+    .team-card {
+      padding: 1.5rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: rgba(19, 16, 28, .6);
+      text-align: center;
+      transition: .3s
+    }
+
+    .team-card:hover {
+      border-color: rgba(124, 58, 237, .5);
+      transform: translateY(-6px)
+    }
+
+    .team-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--gradient-primary);
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      box-shadow: var(--shadow-glow)
+    }
+
+    /* Toast */
+    .toast-c {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--gradient-primary);
+      color: #fff;
+      padding: .85rem 1.25rem;
+      border-radius: .75rem;
+      box-shadow: var(--shadow-glow);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      transform: translateY(120%);
+      transition: transform .35s
+    }
+
+    .toast-c.show {
+      transform: translateY(0)
+    }
+
+    /* Scroll progress */
+    .scroll-prog {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      z-index: 1100;
+      width: 0;
+      transition: width .1s
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s, transform .7s
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    @media(max-width:768px) {
+      .section {
+        padding: 5rem 0
+      }
+
+      .hero {
+        padding: 8rem 0 4rem
+      }
+
+      .cta-box {
+        padding: 3rem 1.5rem
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="scroll-prog" id="scrollProg"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar-c" id="nav">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a class="d-flex align-items-center gap-3" data-page="home">
+        <div class="brand-mark">A</div>
+        <div style="line-height:1">
+          <div class="font-display fw-bold">Codex_A</div>
+          <div class="font-mono text-muted-c" style="font-size:10px;letter-spacing:.2em">Global</div>
+        </div>
+      </a>
+      <nav class="nav-pill" id="mainNav">
+        <a data-page="home">Home</a>
+        <a data-page="services">Services</a>
+        <a data-page="work">Work</a>
+        <a data-page="about">About</a>
+        <a data-page="pricing">Pricing</a>
+        <a data-page="blog">Blog</a>
+        <a data-page="contact">Contact</a>
+      </nav>
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn-primary-c nav-cta" data-page="contact">Get a Quote <i
+            class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <button class="mobile-toggle" id="mobToggle"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a data-page="home">Home</a>
+      <a data-page="services">Services</a>
+      <a data-page="work">Work</a>
+      <a data-page="about">About</a>
+      <a data-page="pricing">Pricing</a>
+      <a data-page="blog">Blog</a>
+      <a data-page="contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- ===================== HOME PAGE ===================== -->
+  <main class="page active" id="page-home">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="grid-pattern"></div>
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="container position-relative">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-7">
+            <div class="tag-pill mb-4 reveal">
+              <span class="dot"></span>
+              <span class="font-mono text-primary-c" style="font-size:.7rem;letter-spacing:.18em">IT SOLUTIONS ·
+                SOFTWARE HOUSE.</span>
+            </div>
+            <h1 class="hero-title mb-4 reveal">
+              <span class="digit text-gradient">Codex_A</span>
+              <span class="pakistan">Global</span>
+            </h1>
+            <div class="cmd-line mb-4 reveal">
+              <span class="text-primary-c">$</span>
+              <span class="text-muted-c">Codex_A build</span>
+              <span style="color:var(--term-yellow)" id="typed"></span><span class="cursor"></span>
+            </div>
+            <p class="text-muted-c mb-4 reveal" style="font-size:1.1rem;max-width:36rem;line-height:1.7">
+              Since 2026, we've engineered enterprise-grade web platforms, AI systems and cloud
+              infrastructure — delivering
+              <span class="text-white fw-semibold">250+ projects</span> for
+              <span class="text-white fw-semibold">125+ clients</span> across
+              <span class="text-white fw-semibold">10 continents</span>.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mb-5 reveal">
+              <a class="btn-primary-c" data-page="contact"><i class="fa-solid fa-bolt"></i> Start a Project <i
+                  class="fa-solid fa-arrow-right"></i></a>
+              <a class="btn-ghost" data-page="work"><i class="fa-solid fa-play text-primary-c"></i> View Our Work</a>
+            </div>
+            <div class="row g-4 stat-block reveal">
+              <div class="col-6 col-sm-3">
+                <div class="stat-num"><span data-counter="46" data-suffix=""></span><span
+                    style="font-size:1.2rem">/7</span> <i class="fa-solid fa-star"
+                    style="color:var(--term-yellow);font-size:.9rem"></i></div>
+                <div class="stat-label">Client Rating</div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="stat-num"><span data-counter="125"></span>+</div>
+                <div class="stat-label">Global Clients</div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="stat-num"><span data-counter="250"></span>+</div>
+                <div class="stat-label">Projects</div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="stat-num"><span data-counter="1"></span>+</div>
+                <div class="stat-label">Years</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 position-relative">
+            <div class="terminal">
+              <div class="terminal-bar">
+                <div class="dots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+                <div class="title">▸ Codex_A . Global</div>
+              </div>
+              <div class="terminal-body" id="termBody"></div>
+            </div>
+            <div class="float-card float-1">
+              <div class="ico"><i class="fa-solid fa-bolt"></i></div>
+              <div>
+                <div class="lbl">UPTIME</div>
+                <div class="val">99.99%</div>
+              </div>
+            </div>
+            <div class="float-card float-2">
+              <div class="ico" style="background:linear-gradient(135deg,#22c55e,#06b6d4)"><i
+                  class="fa-solid fa-rocket"></i></div>
+              <div>
+                <div class="lbl">DEPLOYS / MO</div>
+                <div class="val">340+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee-section">
+      <div class="marquee" id="marquee"></div>
+    </section>
+
+    <!-- BENTO GRID -->
+    <section class="section">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <div class="eyebrow">Why Codex_A</div>
+          <h2 class="h-display">Built for <span class="text-gradient">scale.</span></h2>
+        </div>
+        <div class="bento">
+          <div class="b b1 reveal">
+            <div class="grid-pattern"></div>
+            <div class="position-relative h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="eyebrow">Global Reach</div>
+                <h3 class="h-section mb-2 text-gradient">10 Continents</h3>
+                <p class="text-muted-c" style="max-width:24rem">Active projects in 15+ countries — from global to
+                  California, Berlin to Brisbane.</p>
+              </div>
+              <div class="globe-wrap">
+                <div class="globe">
+                  <span class="client-pin" style="top:30%;left:65%"></span>
+                  <span class="client-pin" style="top:55%;left:25%;animation-delay:.4s"></span>
+                  <span class="client-pin" style="top:40%;left:50%;animation-delay:.8s"></span>
+                  <span class="client-pin" style="top:70%;left:60%;animation-delay:1.2s"></span>
+                  <span class="client-pin" style="top:25%;left:30%;animation-delay:1.6s"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="b b2 reveal">
+            <div class="cap-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="h5 font-display fw-semibold m-0">SOC2 & ISO 27001</h3>
+            <p class="text-muted-c small mb-0 mt-2">Enterprise-grade security baked into every project.</p>
+          </div>
+          <div class="b b3 reveal">
+            <div class="cap-icon"
+              style="color:var(--accent);background:rgba(6,182,212,.12);border-color:rgba(6,182,212,.3)"><i
+                class="fa-solid fa-clock"></i></div>
+            <h3 class="h5 font-display fw-semibold m-0">98% On-Time</h3>
+            <p class="text-muted-c small mb-0 mt-2">Predictable delivery with weekly demos.</p>
+          </div>
+          <div class="b b4 reveal">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <div class="eyebrow">Live Activity</div>
+                <h3 class="h5 font-display fw-semibold m-0 mb-3">Engineering throughput</h3>
+              </div>
+              <span class="font-mono small text-primary-c">● LIVE</span>
+            </div>
+            <div class="d-flex align-items-end gap-2" style="height:90px">
+              <div class="bar" style="flex:1;background:var(--gradient-primary);border-radius:4px 4px 0 0;height:40%">
+              </div>
+              <div class="bar" style="flex:1;background:var(--gradient-primary);border-radius:4px 4px 0 0;height:65%">
+              </div>
+              <div class="bar" style="flex:1;background:var(--gradient-primary);border-radius:4px 4px 0 0;height:50%">
+              </div>
+              <div class="bar" style="flex:1;background:var(--gradient-primary);border-radius:4px 4px 0 0;height:80%">
+              </div>
+              <div class="bar" style="flex:1;background:var(--gradient-primary);border-radius:4px 4px 0 0;height:60%">
+              </div>
+              <div class="bar" style="flex:1;background:var(--gradient-primary);border-radius:4px 4px 0 0;height:90%">
+              </div>
+              <div class="bar" style="flex:1;background:var(--gradient-primary);border-radius:4px 4px 0 0;height:75%">
+              </div>
+              <div class="bar" style="flex:1;background:var(--gradient-primary);border-radius:4px 4px 0 0;height:95%">
+              </div>
+            </div>
+          </div>
+          <div class="b b5 reveal">
+            <div class="eyebrow">AI-First</div>
+            <h3 class="h5 font-display fw-semibold m-0 mb-2">Native LLM & RAG pipelines</h3>
+            <p class="text-muted-c small">From custom agents to vector search — we ship AI that actually moves the
+              needle.</p>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <span class="tag">GPT-4o</span><span class="tag">Claude</span><span class="tag">LangChain</span><span
+                class="tag">Pinecone</span>
+            </div>
+          </div>
+          <div class="b b6 reveal">
+            <div class="dot-pattern" style="position:absolute;inset:0;opacity:.6"></div>
+            <div class="position-relative d-flex flex-wrap justify-content-between align-items-center gap-3">
+              <div>
+                <div class="eyebrow">Trusted by</div>
+                <h3 class="h-section text-gradient-warm">125+ companies</h3>
+              </div>
+              <div class="d-flex flex-wrap gap-3 font-display fw-bold" style="font-size:1.15rem;color:var(--muted)">
+                <span>STRIPE</span><span>·</span><span>NOTION</span><span>·</span><span>VERCEL</span><span>·</span><span>FIGMA</span><span>·</span><span>OPENAI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="section bg-surface" id="home-capabilities">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-3">
+          <div class="reveal">
+            <div class="eyebrow">Engineering Capabilities</div>
+            <h2 class="h-display">What we <span class="text-gradient">master.</span></h2>
+          </div>
+          <p class="text-muted-c reveal" style="max-width:24rem">A full-spectrum engineering team covering every layer
+            of modern product development.</p>
+        </div>
+        <div class="row g-3" id="capGrid"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES PREVIEW -->
+    <section class="section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5 reveal">
+            <div class="eyebrow">Services</div>
+            <h2 class="h-display mb-4">Full-stack<br>digital <span class="text-gradient">solutions.</span></h2>
+            <p class="text-muted-c mb-4" style="font-size:1.1rem">From concept to deployment — production-ready software
+              that scales.</p>
+            <div>
+              <div class="guarantee-row">
+                <div class="guarantee-check"><i class="fa-solid fa-check"></i></div><span class="fw-medium">99% on-time
+                  delivery</span>
+              </div>
+              <div class="guarantee-row">
+                <div class="guarantee-check"><i class="fa-solid fa-check"></i></div><span
+                  class="fw-medium">Production-ready code</span>
+              </div>
+              <div class="guarantee-row">
+                <div class="guarantee-check"><i class="fa-solid fa-check"></i></div><span class="fw-medium">30-day
+                  post-launch support</span>
+              </div>
+              <div class="guarantee-row">
+                <div class="guarantee-check"><i class="fa-solid fa-check"></i></div><span class="fw-medium">NDA & IP
+                  protection</span>
+              </div>
+            </div>
+            <a class="btn-primary-c mt-4" data-page="services">View all services <i
+                class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="col-lg-7 d-flex flex-column gap-3 reveal" id="serviceList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section bg-surface">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <div class="eyebrow">How We Work</div>
+          <h2 class="h-display">A proven <span class="text-gradient">process.</span></h2>
+        </div>
+        <div class="row g-4 position-relative">
+          <div class="process-line d-none d-md-block"></div>
+          <div class="col-md-3 text-center text-md-start reveal">
+            <div class="step-circle mx-auto mx-md-0">01</div>
+            <h3 class="h5 font-display fw-semibold">Discovery</h3>
+            <p class="text-muted-c small">We map your vision, audience and constraints.</p>
+          </div>
+          <div class="col-md-3 text-center text-md-start reveal">
+            <div class="step-circle mx-auto mx-md-0">02</div>
+            <h3 class="h5 font-display fw-semibold">Design</h3>
+            <p class="text-muted-c small">Wireframes, prototypes and a clickable design system.</p>
+          </div>
+          <div class="col-md-3 text-center text-md-start reveal">
+            <div class="step-circle mx-auto mx-md-0">03</div>
+            <h3 class="h5 font-display fw-semibold">Build</h3>
+            <p class="text-muted-c small">Agile sprints with weekly demos and continuous deployment.</p>
+          </div>
+          <div class="col-md-3 text-center text-md-start reveal">
+            <div class="step-circle mx-auto mx-md-0">04</div>
+            <h3 class="h5 font-display fw-semibold">Launch</h3>
+            <p class="text-muted-c small">Hardened, monitored and scaled — we stay after launch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK PREVIEW -->
+    <section class="section">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+          <div class="reveal">
+            <div class="eyebrow">Featured Work</div>
+            <h2 class="h-display">Recent <span class="text-gradient">projects.</span></h2>
+          </div>
+          <a class="d-none d-md-inline-flex align-items-center gap-2 fw-semibold" data-page="work">View all <i
+              class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+        <div class="row g-4" id="workGridHome"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section bg-surface">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <div class="eyebrow">Testimonials</div>
+          <h2 class="h-display">What clients <span class="text-gradient">say.</span></h2>
+        </div>
+        <div class="row g-4" id="testGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5 reveal">
+            <div class="eyebrow">FAQ</div>
+            <h2 class="h-display mb-3">Got <span class="text-gradient">questions?</span></h2>
+            <p class="text-muted-c">Quick answers about our process, pricing and partnership model.</p>
+          </div>
+          <div class="col-lg-7 reveal" id="faqList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="grid-pattern"></div>
+          <div class="cta-glow"></div>
+          <div class="position-relative">
+            <div class="tag-pill mb-4"><i class="fa-solid fa-bolt text-primary-c"></i><span
+                class="font-mono text-primary-c" style="font-size:.7rem;letter-spacing:.18em">ONLY 3 SLOTS LEFT THIS
+                MONTH</span></div>
+            <h2 class="h-display mb-3">Ready to build something<br><span class="text-gradient">extraordinary?</span>
+            </h2>
+            <p class="text-muted-c mb-4 mx-auto" style="font-size:1.1rem;max-width:36rem">Tell us about your project.
+              We'll respond within 24 hours with a detailed plan, timeline and quote.</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a class="btn-primary-c" data-page="contact">Start your project <i
+                  class="fa-solid fa-arrow-right"></i></a>
+              <a class="font-mono align-self-center text-primary-c"
+                href="mailto:hello@digit.com.pk">hello@codex_A.com.pk
+                →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== SERVICES PAGE ===================== -->
+  <main class="page" id="page-services">
+    <section class="page-header">
+      <div class="grid-pattern"></div>
+      <div class="blob"></div>
+      <div class="container position-relative">
+        <div class="breadcrumb-c"><a data-page="home">Home</a> / <span>Services</span></div>
+        <h1 class="h-display mb-3">Our <span class="text-gradient">Services.</span></h1>
+        <p class="text-muted-c mx-auto" style="max-width:42rem;font-size:1.1rem">Eight focused practice areas — one
+          expert team. Pick a service, or combine them into a complete product partnership.</p>
+      </div>
+    </section>
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4" id="servicesAll"></div>
+      </div>
+    </section>
+    <section class="section bg-surface">
+      <div class="container text-center">
+        <div class="eyebrow">Process</div>
+        <h2 class="h-display mb-4">From idea to <span class="text-gradient">launch.</span></h2>
+        <div class="row g-4 position-relative mt-4">
+          <div class="process-line d-none d-md-block"></div>
+          <div class="col-md-3">
+            <div class="step-circle mx-auto">01</div>
+            <h3 class="h6 font-display fw-semibold">Discovery</h3>
+          </div>
+          <div class="col-md-3">
+            <div class="step-circle mx-auto">02</div>
+            <h3 class="h6 font-display fw-semibold">Design</h3>
+          </div>
+          <div class="col-md-3">
+            <div class="step-circle mx-auto">03</div>
+            <h3 class="h6 font-display fw-semibold">Build</h3>
+          </div>
+          <div class="col-md-3">
+            <div class="step-circle mx-auto">04</div>
+            <h3 class="h6 font-display fw-semibold">Launch</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== WORK PAGE ===================== -->
+  <main class="page" id="page-work">
+    <section class="page-header">
+      <div class="grid-pattern"></div>
+      <div class="blob"></div>
+      <div class="container position-relative">
+        <div class="breadcrumb-c"><a data-page="home">Home</a> / <span>Work</span></div>
+        <h1 class="h-display mb-3">Featured <span class="text-gradient">Projects.</span></h1>
+        <p class="text-muted-c mx-auto" style="max-width:42rem;font-size:1.1rem">A selection of products we've designed,
+          engineered and shipped — across fintech, healthcare, AI, e-commerce and more.</p>
+        <div class="d-flex flex-wrap gap-2 justify-content-center mt-4" id="workFilters"></div>
+      </div>
+    </section>
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4" id="workGridAll"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== ABOUT PAGE ===================== -->
+  <main class="page" id="page-about">
+    <section class="page-header">
+      <div class="grid-pattern"></div>
+      <div class="blob"></div>
+      <div class="container position-relative">
+        <div class="breadcrumb-c"><a data-page="home">Home</a> / <span>About</span></div>
+        <h1 class="h-display mb-3">About <span class="text-gradient">Codex_A</span></h1>
+        <p class="text-muted-c mx-auto" style="max-width:42rem;font-size:1.1rem">A team of 10+ engineers, designers and
+          strategists building the next generation of digital products from Codex_A — for the world.</p>
+      </div>
+    </section>
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-3 col-6">
+            <div class="cap-card text-center">
+              <div class="stat-num text-gradient"><span data-counter="60"></span>+</div>
+              <div class="stat-label mt-2">Engineers</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="cap-card text-center">
+              <div class="stat-num text-gradient"><span data-counter="125"></span>+</div>
+              <div class="stat-label mt-2">Clients</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="cap-card text-center">
+              <div class="stat-num text-gradient"><span data-counter="250"></span>+</div>
+              <div class="stat-label mt-2">Projects</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-6">
+            <div class="cap-card text-center">
+              <div class="stat-num text-gradient"><span data-counter="15"></span>+</div>
+              <div class="stat-label mt-2">Countries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section bg-surface">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="eyebrow">Leadership</div>
+          <h2 class="h-display">Meet the <span class="text-gradient">team.</span></h2>
+        </div>
+        <div class="row g-4" id="teamGrid"></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="eyebrow">Our Values</div>
+          <h2 class="h-display">What we <span class="text-gradient">stand for.</span></h2>
+        </div>
+        <div class="row g-3" id="valuesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PRICING PAGE ===================== -->
+  <main class="page" id="page-pricing">
+    <section class="page-header">
+      <div class="grid-pattern"></div>
+      <div class="blob"></div>
+      <div class="container position-relative">
+        <div class="breadcrumb-c"><a data-page="home">Home</a> / <span>Pricing</span></div>
+        <h1 class="h-display mb-3">Simple <span class="text-gradient">pricing.</span></h1>
+        <p class="text-muted-c mx-auto" style="max-width:42rem;font-size:1.1rem">Fixed-scope packages and ongoing
+          partnerships. No hidden fees — just predictable, value-driven engineering.</p>
+      </div>
+    </section>
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-4">
+            <div class="price-card">
+              <div class="eyebrow">Starter</div>
+              <h3 class="h-section">Launch</h3>
+              <div class="price-amount mt-3">$4,900</div>
+              <div class="price-period">one-time · 4 weeks</div>
+              <ul class="price-list">
+                <li><i class="fa-solid fa-check"></i> Landing page or simple site</li>
+                <li><i class="fa-solid fa-check"></i> Custom UI design</li>
+                <li><i class="fa-solid fa-check"></i> Mobile responsive</li>
+                <li><i class="fa-solid fa-check"></i> Basic SEO + analytics</li>
+                <li><i class="fa-solid fa-check"></i> 30-day support</li>
+              </ul>
+              <a class="btn-ghost w-100 justify-content-center" data-page="contact">Get started</a>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="price-card featured">
+              <div class="eyebrow">Growth</div>
+              <h3 class="h-section">Scale</h3>
+              <div class="price-amount mt-3 text-gradient">$24,900</div>
+              <div class="price-period">starting · 8-12 weeks</div>
+              <ul class="price-list">
+                <li><i class="fa-solid fa-check"></i> Full SaaS / web app</li>
+                <li><i class="fa-solid fa-check"></i> Backend + database</li>
+                <li><i class="fa-solid fa-check"></i> Auth, payments, dashboards</li>
+                <li><i class="fa-solid fa-check"></i> CI/CD + cloud deploy</li>
+                <li><i class="fa-solid fa-check"></i> 90-day support</li>
+              </ul>
+              <a class="btn-primary-c w-100 justify-content-center" data-page="contact">Start project</a>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="price-card">
+              <div class="eyebrow">Enterprise</div>
+              <h3 class="h-section">Partner</h3>
+              <div class="price-amount mt-3">Custom</div>
+              <div class="price-period">retainer · ongoing</div>
+              <ul class="price-list">
+                <li><i class="fa-solid fa-check"></i> Dedicated engineering pod</li>
+                <li><i class="fa-solid fa-check"></i> AI / ML integrations</li>
+                <li><i class="fa-solid fa-check"></i> Multi-platform (web + mobile)</li>
+                <li><i class="fa-solid fa-check"></i> SOC2-ready architecture</li>
+                <li><i class="fa-solid fa-check"></i> 24/7 SLA support</li>
+              </ul>
+              <a class="btn-ghost w-100 justify-content-center" data-page="contact">Talk to sales</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <div class="eyebrow">FAQ</div>
+            <h2 class="h-display">Pricing <span class="text-gradient">questions.</span></h2>
+          </div>
+          <div class="col-lg-7" id="pricingFaq"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== BLOG PAGE ===================== -->
+  <main class="page" id="page-blog">
+    <section class="page-header">
+      <div class="grid-pattern"></div>
+      <div class="blob"></div>
+      <div class="container position-relative">
+        <div class="breadcrumb-c"><a data-page="home">Home</a> / <span>Blog</span></div>
+        <h1 class="h-display mb-3">From the <span class="text-gradient">blog.</span></h1>
+        <p class="text-muted-c mx-auto" style="max-width:42rem;font-size:1.1rem">Engineering deep-dives, AI experiments
+          and product lessons from our team.</p>
+      </div>
+    </section>
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4" id="blogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== CONTACT PAGE ===================== -->
+  <main class="page" id="page-contact">
+    <section class="page-header">
+      <div class="grid-pattern"></div>
+      <div class="blob"></div>
+      <div class="container position-relative">
+        <div class="breadcrumb-c"><a data-page="home">Home</a> / <span>Contact</span></div>
+        <h1 class="h-display mb-3">Let's <span class="text-gradient">talk.</span></h1>
+        <p class="text-muted-c mx-auto" style="max-width:42rem;font-size:1.1rem">Tell us about your project. We
+          typically respond within 24 hours with a plan, timeline and quote.</p>
+      </div>
+    </section>
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5">
+            <div class="d-flex flex-column gap-3">
+              <div class="info-card">
+                <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <div class="font-display fw-semibold mb-1">Email</div>
+                  <a href="mailto:developerw67@gmail.com" class="text-muted-c">developerw67@gmail.com</a>
+                </div>
+              </div>
+              <div class="info-card">
+                <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                  <div class="font-display fw-semibold mb-1">Phone</div>
+                  <a href="tel:3147485133" class="text-muted-c">+92 314 7485133</a>
+                </div>
+              </div>
+              <div class="info-card">
+                <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <div class="font-display fw-semibold mb-1">Office</div>
+                  <div class="text-muted-c">Global</div>
+                </div>
+              </div>
+              <div class="info-card">
+                <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                  <div class="font-display fw-semibold mb-1">Response Time</div>
+                  <div class="text-muted-c">Within 24 hours, Mon-Fri</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <form id="contactForm" class="cap-card" style="padding:2rem">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label-c">Full Name</label>
+                  <input class="form-control-c" required name="name" placeholder="name">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-c">Email</label>
+                  <input class="form-control-c" type="email" required name="email" placeholder="Email">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-c">Company</label>
+                  <input class="form-control-c" name="company" placeholder="software house">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-c">Budget</label>
+                  <select class="form-control-c" name="budget">
+                    <option>$1K — $5K</option>
+                    <option>$10K — $50K</option>
+                    <option>$100K +</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-c">Project Type</label>
+                  <div class="d-flex flex-wrap gap-2">
+                    <span class="tag" style="cursor:pointer">Web App</span>
+                    <span class="tag" style="cursor:pointer">SaaS</span>
+                    <span class="tag" style="cursor:pointer">E-commerce</span>
+                    <span class="tag" style="cursor:pointer">Other</span>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label-c">Tell us about your project</label>
+                  <textarea class="form-control-c" rows="5" required name="message"
+                    placeholder="What are you building? What's the goal?"></textarea>
+                </div>
+                <div class="col-12 d-flex flex-wrap gap-3 align-items-center">
+                  <button class="btn-primary-c" type="submit">Send message <i
+                      class="fa-solid fa-paper-plane"></i></button>
+                  <span class="font-mono small text-muted-c">We'll reply within 24h.</span>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-md-5">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="brand-mark">A</div>
+            <div style="line-height:1">
+              <div class="font-display fw-bold">Codex_A</div>
+              <div class="font-mono text-muted-c" style="font-size:10px;letter-spacing:.2em">Golbal</div>
+            </div>
+          </div>
+          <p class="text-muted-c" style="max-width:22rem">Codex_A premier software engineering company delivering
+            enterprise digital products since 2026.</p>
+          <div class="mt-3">
+            <a href="https://x.com/CodexAzw7h" class="social-btn"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://github.com/developerw67-cpu" class="social-btn"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.facebook.com/share/1CSJHnFtyA/" class="social-btn"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://www.instagram.com/codex__a?igsh=ZWdiMm1kaDMyd3h1" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6>Company</h6>
+          <ul>
+            <li><a data-page="about">About</a></li>
+            <li><a data-page="services">Services</a></li>
+            <li><a data-page="work">Work</a></li>
+            <li><a data-page="blog">Blog</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2">
+          <h6>Solutions</h6>
+          <ul>
+            <li><a data-page="services">Web Dev</a></li>
+            <li><a data-page="services">AI Solutions</a></li>
+            <li><a data-page="services">Cloud</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6>Contact</h6>
+          <ul>
+            <li><a href="mailto:developerw67@gmail.com">developerw67@gmail.com</a></li>
+            <li><a href="tel:+923147485133">+92 3147485133</a></li>
+            <li><a data-page="contact">Global</a></li>
+            <li><a data-page="pricing">Pricing</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2"
+        style="border-top:1px solid var(--border)">
+        <p class="font-mono text-muted-c m-0" style="font-size:.7rem">© 2026 Codex_A. ALL RIGHTS RESERVED.</p>
+        <p class="font-mono text-muted-c m-0 d-flex align-items-center gap-2" style="font-size:.7rem">
+          <span
+            style="width:8px;height:8px;border-radius:50%;background:var(--term-green);display:inline-block;animation:pulse 2s infinite"></span>
+          Crafted with passion in world
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-c" id="toast"><i class="fa-solid fa-check-circle"></i> <span id="toastMsg">Done</span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    /* ============ DATA ============ */
+    const CAPS = [
+      { i: 'globe', t: 'Web Apps', d: 'Next.js, React, Tailwind, Laravel' },
+      { i: 'mobile-screen', t: 'Mobile Apps', d: 'Flutter, React Native, Swift, Kotlin' },
+      { i: 'brain', t: 'AI / ML', d: 'LLMs, RAG, Computer Vision' },
+      { i: 'code', t: 'LLM & RAG', d: 'LangChain, Vector DBs, Agents' },
+      { i: 'cloud', t: 'Cloud & DevOps', d: 'AWS, Docker, K8s, CI/CD' },
+      { i: 'database', t: 'Databases', d: 'Postgres, Mongo, Redis' },
+      { i: 'shield-halved', t: 'Security', d: 'SOC2, OWASP, Pen-Testing' },
+      { i: 'bolt', t: 'Backend / API', d: 'Node, Go, Microservices' }
+    ];
+    const SVC = [
+      { n: '01', i: 'globe', t: 'Custom Web Development', d: 'High-performance websites and SaaS platforms built with modern stacks. SSR, edge-rendering and lightning-fast UX out of the box.', tags: ['Next.js', 'React', 'Tailwind'] },
+      { n: '02', i: 'mobile-screen', t: 'Mobile Applications', d: 'Native and cross-platform apps that users love — built for App Store and Play Store success from day one.', tags: ['Flutter', 'Swift', 'Kotlin'] },
+      { n: '03', i: 'brain', t: 'AI Integration & Automation', d: 'Intelligent systems, agents, RAG-powered chatbots, computer vision and analytics tailored to your domain.', tags: ['LLMs', 'LangChain', 'RAG'] },
+      { n: '04', i: 'cloud', t: 'Enterprise & Cloud Solutions', d: 'Scalable backends, APIs, microservices and security-first architecture deployed on AWS, GCP and Azure.', tags: ['AWS', 'K8s', 'Microservices'] },
+      { n: '05', i: 'palette', t: 'Product Design & UX', d: 'Research-led product design — wireframes, prototypes and design systems that engineers love to build.', tags: ['Figma', 'UX', 'Design Systems'] },
+      { n: '06', i: 'cart-shopping', t: 'E-Commerce Platforms', d: 'High-converting Shopify, custom storefronts and headless commerce built for scale.', tags: ['Shopify', 'Stripe', 'Headless'] },
+      { n: '07', i: 'shield-halved', t: 'Security & DevSecOps', d: 'Pen-testing, hardening and compliance — SOC2, GDPR, HIPAA-ready architectures.', tags: ['SOC2', 'OWASP', 'GDPR'] },
+      { n: '08', i: 'chart-line', t: 'Data & Analytics', d: 'Data warehouses, ETL pipelines, BI dashboards and ML-driven analytics.', tags: ['Snowflake', 'dbt', 'Looker'] }
+    ];
+    const WORK = [
+      { cat: 'Fintech', title: 'PayFlow — Banking Dashboard', stack: 'Next.js · Recharts · Supabase', metric: '+340% transactions', cls: 'fintech', visual: 'bars' },
+      { cat: 'Healthcare', title: 'MediTrack — Patient Portal', stack: 'Flutter · Firebase · AI Diagnostics', metric: '12K+ daily users', cls: 'health', visual: 'vitals' },
+      { cat: 'AI SaaS', title: 'ContentForge — AI Writer', stack: 'LangChain · Next.js · Stripe', metric: '$2M ARR in 9 months', cls: 'ai', visual: 'ai' },
+      { cat: 'E-commerce', title: 'NovaShop — Headless Store', stack: 'Shopify · Next.js · Algolia', metric: '2.4x conversion', cls: 'eco', visual: 'bars' },
+      { cat: 'Travel', title: 'Wanderly — Trip Planner', stack: 'React Native · GPT-4o · Mapbox', metric: '4.9★ App Store', cls: 'travel', visual: 'ai' },
+      { cat: 'EdTech', title: 'LearnLoop — LMS Platform', stack: 'Next.js · Postgres · Stripe', metric: '80K+ students', cls: 'edu', visual: 'bars' }
+    ];
+    const TST = [
+      { q: "DIGIT transformed our idea into a world-class product in record time. Their attention to detail and engineering rigor is unmatched.", n: 'Ali Raza', r: 'CEO · Fntech Startup', i: 'AR' },
+      { q: "Best software house in Pakistan. Professional, fast, and an extremely talented team. They delivered beyond our expectations.", n: 'saim Khan', r: 'Founder · EdTech', i: 'SK' },
+      { q: "They didn't just build our app — they helped shape our entire product vision. Exceptional partners from kick-off to launch.", n: 'Usman khan', r: 'CTO · Logtics Co.', i: 'uk' }
+    ];
+    const FAQS = [
+      { q: 'How long does a typical project take?', a: 'Most SaaS projects ship in 8-12 weeks. Landing pages in 2-4 weeks. Enterprise builds run 3-6 months with phased releases.' },
+      { q: 'Do you sign NDAs?', a: 'Always. We sign mutual NDAs before any discovery work and our standard MSA includes IP transfer and confidentiality clauses.' },
+      { q: 'What happens after launch?', a: 'Every project includes 30-90 days of post-launch support. Ongoing retainers are available for continuous improvement and scale.' },
+      { q: 'Can you work with our existing team?', a: 'Yes — we frequently embed alongside in-house teams as a specialised pod or fill specific skill gaps (AI, mobile, DevOps).' },
+      { q: 'Do you handle hosting and infrastructure?', a: 'Absolutely. We deploy on AWS, GCP, Azure or Vercel and can manage infrastructure end-to-end with 24/7 monitoring.' }
+    ];
+    const TEAM = [
+      { n: 'Areeba saleem', r: 'web developer', i: 'A.S' },
+      { n: 'M.amin', r: 'web developer', i: 'M.A' },
+      { n: 'M.Zohaib', r: 'Graphic designer', i: 'M.Z' },
+      { n: 'Sehrish Idrees', r: 'Design Director', i: 'S.I' }
+      
+
+    ];
+    const VALUES = [
+      { i: 'rocket', t: 'Ship fast', d: 'Velocity beats perfection. We ship, learn, iterate.' },
+      { i: 'gem', t: 'Quality first', d: 'Code reviews, tests, monitoring — non-negotiable.' },
+      { i: 'handshake', t: 'True partners', d: 'We win when our clients win. Skin in the game.' },
+      { i: 'lightbulb', t: 'Curious always', d: 'Yesterday\'s stack is tomorrow\'s tech debt.' }
+    ];
+    const BLOG = [
+      { cat: 'AI', title: 'Building Production RAG with Pinecone & GPT-4o', date: 'May 02, 2026', read: '8 min', grad: 'linear-gradient(135deg,rgba(124,58,237,.4),rgba(244,114,182,.2))' },
+      { cat: 'Engineering', title: 'Why we moved 40 services to Cloudflare Workers', date: 'Apr 22, 2026', read: '12 min', grad: 'linear-gradient(135deg,rgba(6,182,212,.4),rgba(124,58,237,.2))' },
+      { cat: 'Design', title: 'Design systems that actually scale (with code)', date: 'Apr 10, 2026', read: '6 min', grad: 'linear-gradient(135deg,rgba(244,114,182,.4),rgba(251,191,36,.2))' },
+      { cat: 'AI', title: 'LLM agents — what works in production (and what doesn\'t)', date: 'Mar 28, 2026', read: '10 min', grad: 'linear-gradient(135deg,rgba(251,191,36,.4),rgba(124,58,237,.2))' },
+      { cat: 'Mobile', title: 'React Native vs Flutter in 2026 — honest take', date: 'Mar 14, 2026', read: '7 min', grad: 'linear-gradient(135deg,rgba(16,185,129,.4),rgba(6,182,212,.2))' },
+      { cat: 'Cloud', title: 'Zero-downtime Postgres migrations at scale', date: 'Mar 02, 2026', read: '9 min', grad: 'linear-gradient(135deg,rgba(124,58,237,.4),rgba(16,185,129,.2))' }
+    ];
+
+    /* ============ ROUTING ============ */
+    const pages = ['home', 'services', 'work', 'about', 'pricing', 'blog', 'contact'];
+    function go(page) {
+      if (!pages.includes(page)) page = 'home';
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('#mainNav a').forEach(a => a.classList.toggle('active', a.dataset.page === page));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      history.replaceState(null, '', '#' + page);
+      document.getElementById('mobileMenu').classList.remove('open');
+      initReveal();
+      initCounters();
+    }
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-page]');
+      if (t) { e.preventDefault(); go(t.dataset.page) }
+    });
+    window.addEventListener('hashchange', () => go(location.hash.slice(1) || 'home'));
+
+    /* ============ NAV / SCROLL ============ */
+    const nav = document.getElementById('nav');
+    const prog = document.getElementById('scrollProg');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (window.scrollY / h * 100) + '%';
+    });
+    document.getElementById('mobToggle').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('open'));
+
+    /* ============ CURSOR GLOW ============ */
+    const glow = document.getElementById('cursorGlow');
+    window.addEventListener('mousemove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px' });
+
+    /* ============ TYPING ============ */
+    const words = ['AI Systems', 'Web Platforms', 'Mobile Apps', 'Cloud Infra', 'SaaS Products'];
+    let wi = 0, ci = 0, typed = document.getElementById('typed');
+    function type() {
+      const w = words[wi]; ci++;
+      if (typed) typed.textContent = w.slice(0, ci);
+      if (ci >= w.length) { setTimeout(() => { ci = 0; wi = (wi + 1) % words.length; type() }, 1800) }
+      else setTimeout(type, 70);
+    }
+    type();
+
+    /* ============ TERMINAL TYPING ============ */
+    const termLines = [
+      { n: 1, html: `<span style="color:var(--primary-glow)">const</span> <span style="color:var(--term-blue)">stack</span> = [<span style="color:var(--term-yellow)">'Next.js'</span>, <span style="color:var(--term-yellow)">'React'</span>, <span style="color:var(--term-yellow)">'Flutter'</span>];` },
+      { n: 2, html: `<span style="color:var(--primary-glow)">const</span> <span style="color:var(--term-blue)">ai</span> = <span style="color:var(--primary-glow)">initLangChain</span>({ model: <span style="color:var(--term-yellow)">'gpt-4o'</span> });` },
+      { n: 3, html: `<span style="color:var(--primary-glow)">await</span> <span style="color:var(--primary-glow)">deploy</span>({ target: <span style="color:var(--term-yellow)">'aws'</span>, region: <span style="color:var(--term-yellow)">'global'</span> });` },
+      { n: 4, html: `<span style="color:var(--muted)">// DIGIT — shipping since 2016</span>` },
+      { n: 5, html: `<span style="color:var(--term-green)">✓ Build successful — 0 errors</span>` },
+      { n: 6, html: `<span style="color:var(--primary-glow)">$ <span class="cursor"></span></span>` }
+    ];
+    const termBody = document.getElementById('termBody');
+    function renderTerm() {
+      termBody.innerHTML = termLines.map(l => `<div class="ln"><span class="num">${l.n}</span><span>${l.html}</span></div>`).join('');
+    }
+    renderTerm();
+
+    /* ============ MARQUEE ============ */
+    const items = ['Next.js', 'React',  'Node.js', 'Python', 'LangChain', 'OpenAI',  'PostgreSQL', 'Tailwind', 'Laravel', 'Stripe'];
+    document.getElementById('marquee').innerHTML = [...items, ...items].map(i => `<div class="marquee-item"><span>${i}</span><span class="sep">◆</span></div>`).join('');
+
+    /* ============ CAPABILITIES ============ */
+    document.getElementById('capGrid').innerHTML = CAPS.map((c, i) => `
+  <div class="col-6 col-lg-3 reveal">
+    <div class="cap-card">
+      <div class="num">0${i + 1}</div>
+      <div class="cap-icon"><i class="fa-solid fa-${c.i}"></i></div>
+      <h3 class="cap-title">${c.t}</h3>
+      <p class="cap-desc">${c.d}</p>
+    </div>
+  </div>`).join('');
+
+    /* ============ SERVICES ============ */
+    document.getElementById('serviceList').innerHTML = SVC.slice(0, 4).map(s => `
+  <div class="service-card" data-page="services">
+    <div class="flex-grow-1">
+      <div class="d-flex align-items-center gap-3 mb-2">
+        <span class="service-num">${s.n}</span>
+        <h3 class="service-title">${s.t}</h3>
+      </div>
+      <p class="service-desc">${s.d}</p>
+      <div class="d-flex flex-wrap gap-2">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="service-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+  </div>`).join('');
+
+    document.getElementById('servicesAll').innerHTML = SVC.map(s => `
+  <div class="col-md-6 reveal">
+    <div class="cap-card h-100">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="cap-icon" style="margin:0"><i class="fa-solid fa-${s.i}"></i></div>
+        <span class="service-num">${s.n}</span>
+      </div>
+      <h3 class="cap-title" style="font-size:1.25rem">${s.t}</h3>
+      <p class="cap-desc mb-3">${s.d}</p>
+      <div class="d-flex flex-wrap gap-2">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+  </div>`).join('');
+
+    /* ============ WORK CARDS ============ */
+    function workVisual(p) {
+      if (p.visual === 'vitals') return `
+    <div class="work-bars">
+      <div class="d-flex align-items-center gap-2 mb-2"><i class="fa-solid fa-heart-pulse" style="color:#34d399"></i><span class="font-mono" style="font-size:.7rem">VITALS · LIVE</span></div>
+      <svg viewBox="0 0 200 60" width="100%"><polyline points="0,30 20,30 30,15 40,45 50,30 80,30 90,10 100,50 110,30 200,30" fill="none" stroke="#10b981" stroke-width="2"/></svg>
+      <div class="d-flex gap-2 mt-2">
+        <div class="text-center p-1 rounded flex-fill" style="background:var(--surface-2)"><div class="font-display fw-bold">72</div><div class="font-mono text-muted-c" style="font-size:8px">BPM</div></div>
+        <div class="text-center p-1 rounded flex-fill" style="background:var(--surface-2)"><div class="font-display fw-bold">98%</div><div class="font-mono text-muted-c" style="font-size:8px">SpO2</div></div>
+        <div class="text-center p-1 rounded flex-fill" style="background:var(--surface-2)"><div class="font-display fw-bold">36.6</div><div class="font-mono text-muted-c" style="font-size:8px">TEMP</div></div>
+      </div>ww
+    </div>`;
+      if (p.visual === 'ai') return `
+    <div class="work-bars font-mono" style="font-size:11px;gap:.4rem">
+      <div style="color:#fbbf24"><i class="fa-solid fa-users me-1"></i> AI · WRITING</div>
+      <div class="text-muted-c">&gt; generate(blog,</div>
+      <div style="color:var(--term-yellow);padding-left:1rem">"saas growth")</div>
+      <div style="color:var(--term-green)">✓ 1,240 words</div>
+      <div style="height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden">
+        <div style="height:100%;width:78%;background:var(--gradient-primary)"></div>
+      </div>
+    </div>`;
+      return `
+    <div class="work-bars">
+      <div class="bars-row">
+        ${[40, 65, 35, 80, 55, 90, 70, 95].map(h => `<div class="bar" style="height:${h}%"></div>`).join('')}
+      </div>
+      <div class="font-mono text-muted-c" style="font-size:10px">METRICS / 8W</div>
+    </div>`;
+    }
+    function workCard(p) {
+      return `<div class="col-md-4 reveal" data-cat="${p.cat}">
+    <div class="work-card">
+      <div class="work-visual ${p.cls}">
+        <div class="grid-pattern" style="position:absolute;inset:0;opacity:.3"></div>
+        <div class="work-tag">${p.cat}</div>
+        <a class="work-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        ${workVisual(p)}
+      </div>
+      <div class="work-content">
+        <h3 class="work-title">${p.title}</h3>
+        <div class="work-stack">${p.stack}</div>
+        <div class="work-metric"><i class="fa-solid fa-arrow-trend-up"></i> ${p.metric}</div>
+      </div>
+    </div>
+  </div>`;
+    }
+    document.getElementById('workGridHome').innerHTML = WORK.slice(0, 3).map(workCard).join('');
+    document.getElementById('workGridAll').innerHTML = WORK.map(workCard).join('');
+
+    const cats = ['All', ...new Set(WORK.map(w => w.cat))];
+    document.getElementById('workFilters').innerHTML = cats.map((c, i) => `<span class="tag work-filter ${i === 0 ? 'active' : ''}" data-filter="${c}" style="cursor:pointer;${i === 0 ? 'background:var(--gradient-primary);color:#fff;border-color:transparent' : ''}">${c}</span>`).join('');
+    document.querySelectorAll('.work-filter').forEach(f => f.addEventListener('click', () => {
+      const c = f.dataset.filter;
+      document.querySelectorAll('.work-filter').forEach(x => { x.style.background = ''; x.style.color = ''; x.style.borderColor = '' });
+      f.style.background = 'var(--gradient-primary)'; f.style.color = '#fff'; f.style.borderColor = 'transparent';
+      document.querySelectorAll('#workGridAll>div').forEach(d => {
+        d.style.display = (c === 'All' || d.dataset.cat === c) ? '' : 'none';
+      });
+    }));
+
+    /* ============ TESTIMONIALS ============ */
+    document.getElementById('testGrid').innerHTML = TST.map(t => `
+  <div class="col-md-4 reveal">
+    <div class="testimonial-card">
+      <i class="fa-solid fa-quote-right testimonial-quote"></i>
+      <div class="stars">${'<i class="fa-solid fa-star"></i>'.repeat(5)}</div>
+      <p class="testimonial-text">"${t.q}"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">${t.i}</div>
+        <div><div class="author-name">${t.n}</div><div class="author-role">${t.r}</div></div>
+      </div>
+    </div>
+  </div>`).join('');
+
+    /* ============ FAQ ============ */
+    function renderFaq(target, data) {
+      document.getElementById(target).innerHTML = data.map((f, i) => `
+    <div class="faq-item" data-i="${i}">
+      <div class="faq-q">${f.q}<i class="fa-solid fa-plus"></i></div>
+      <div class="faq-a"><p class="m-0 pt-2">${f.a}</p></div>
+    </div>`).join('');
+      document.querySelectorAll('#' + target + ' .faq-item').forEach(it => {
+        it.querySelector('.faq-q').addEventListener('click', () => it.classList.toggle('open'));
+      });
+    }
+    renderFaq('faqList', FAQS);
+    renderFaq('pricingFaq', [
+      { q: 'Do you offer fixed-price quotes?', a: 'Yes — for well-scoped projects we provide fixed pricing. For ongoing work, we use weekly or monthly retainers.' },
+      { q: 'What payment terms do you accept?', a: '50% to start, 50% on delivery for fixed-scope. Retainers are billed monthly. We accept wire, USDC, and Stripe.' },
+      { q: 'Can I upgrade my plan later?', a: 'Absolutely — most clients start with Launch or Scale and grow into a Partner retainer as their product takes off.' },
+      { q: 'What\'s included in support?', a: 'Bug fixes, security patches, dependency updates, monitoring and a dedicated Slack channel with our engineering team.' }
+    ]);
+
+    /* ============ TEAM ============ */
+    document.getElementById('teamGrid').innerHTML = TEAM.map(t => `
+  <div class="col-md-3 col-6 reveal">
+    <div class="team-card">
+      <div class="team-avatar">${t.i}</div>
+      <div class="font-display fw-semibold">${t.n}</div>
+      <div class="font-mono text-muted-c" style="font-size:.7rem">${t.r}</div>
+    </div>
+  </div>`).join('');
+
+    /* ============ VALUES ============ */
+    document.getElementById('valuesGrid').innerHTML = VALUES.map(v => `
+  <div class="col-md-3 col-6 reveal">
+    <div class="cap-card">
+      <div class="cap-icon"><i class="fa-solid fa-${v.i}"></i></div>
+      <h3 class="cap-title">${v.t}</h3>
+      <p class="cap-desc">${v.d}</p>
+    </div>
+  </div>`).join('');
+
+    /* ============ BLOG ============ */
+    document.getElementById('blogGrid').innerHTML = BLOG.map(b => `
+  <div class="col-md-6 col-lg-4 reveal">
+    <div class="blog-card">
+      <div class="blog-thumb" style="background:${b.grad}">
+        <div class="grid-pattern"></div>
+        <div class="work-tag">${b.cat}</div>
+      </div>
+      <div class="p-4">
+        <div class="blog-meta">${b.date.toUpperCase()} · ${b.read.toUpperCase()}</div>
+        <h3 class="blog-title">${b.title}</h3>
+        <a class="text-primary-c font-mono small">Read article →</a>
+      </div>
+    </div>
+  </div>`).join('');
+
+    /* ============ COUNTERS ============ */
+    function initCounters() {
+      document.querySelectorAll('[data-counter]').forEach(el => {
+        if (el.dataset.done) return;
+        el.dataset.done = '1';
+        const target = +el.dataset.counter;
+        let v = 0; const dur = 1500, step = target / (dur / 16);
+        const tick = () => {
+          v += step;
+          if (v >= target) { el.textContent = target >= 100 ? target.toLocaleString() : (target / 10).toFixed(1).replace('.0', ''); if (target === 49) el.textContent = '4.9'; return }
+          el.textContent = Math.floor(v).toLocaleString();
+          requestAnimationFrame(tick);
+        };
+        tick();
+      });
+    }
+
+    /* ============ REVEAL ============ */
+    let observer;
+    function initReveal() {
+      if (observer) observer.disconnect();
+      observer = new IntersectionObserver(es => {
+        es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target) } });
+      }, { threshold: .12 });
+      document.querySelectorAll('.reveal:not(.in)').forEach(el => observer.observe(el));
+    }
+    initReveal();
+    initCounters();
+
+    /* ============ TOAST + FORM ============ */
+    const toast = document.getElementById('toast');
+    function showToast(msg) { document.getElementById('toastMsg').textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 3000) }
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Message sent! We\'ll reply within 24h.');
+    });
+
+    /* ============ TAGS PROJECT TYPE TOGGLE ============ */
+    document.querySelectorAll('#page-contact .tag').forEach(t => {
+      t.addEventListener('click', () => {
+        const on = t.style.background;
+        if (on) { t.style.background = ''; t.style.color = ''; t.style.borderColor = '' }
+        else { t.style.background = 'var(--gradient-primary)'; t.style.color = '#fff'; t.style.borderColor = 'transparent' }
+      });
+    });
+
+    /* ============ INIT FROM HASH ============ */
+    go(location.hash.slice(1) || 'home');
+  </script>
+</body>
+
+</html>
